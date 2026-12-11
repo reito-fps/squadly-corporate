@@ -51,7 +51,7 @@
 <section><div class="wrap">
 <h2>受付の時間</h2>
 <div class="grid" style="margin-top:28px">
-  <div class="card"><h3>チャット</h3><p>平日 10:00〜18:00<br>土日・祝日 13:00〜21:00</p><p class="muted">休みの日は、相談窓口のサイトでお知らせします。</p></div>
+  <div class="card"><h3>チャット</h3><p>平日 <span data-consult="weekday">10:00〜18:00</span><br>土日・祝日 <span data-consult="weekend">13:00〜21:00</span></p><p class="muted"><strong data-consult="now" hidden></strong></p><div data-consult-box hidden><p class="muted" style="margin-bottom:4px">お知らせ（休み・時間の変更）</p><ul data-consult="upcoming"></ul></div><p class="muted">時間は変わることがあります。最新の時間は相談窓口のサイトでお知らせします。</p></div>
   <div class="card"><h3>フォーム（先生・講習会）</h3><p>24時間 受け付けます</p><p class="muted">お返事は、受付の時間に行います。</p></div>
 </div>
 </div></section>
@@ -84,5 +84,7 @@
   </nav>
   <div style="width:100%">© 2026 スクワッドリー運営事務局</div>
 </div></footer>
+<script src="assets/qbox-config.js"></script>
+<script src="assets/consult-hours.js" defer></script>
 </body>
 </html>

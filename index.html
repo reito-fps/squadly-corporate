@@ -64,7 +64,7 @@
       <li>先生の相談（チャット、フォームは24時間）</li>
       <li>学校主催のネット安全講習会（オンライン、ご希望で来校）</li>
     </ul>
-    <p class="muted">チャットの受付: 平日 10〜18時、土日・祝日 13〜21時。</p>
+    <p class="muted">チャットの受付: 平日 <span data-consult="weekday">10:00〜18:00</span>、土日・祝日 <span data-consult="weekend">13:00〜21:00</span>。<span data-consult="now" hidden></span></p>
     <div class="actions"><a class="btn btn-primary" href="/consult">くわしく見る</a><a class="btn btn-ghost" href="https://soudan.squadly.jp" rel="noopener">相談窓口のサイトへ</a></div>
   </div>
   <div class="service-visual" role="img" aria-label="相談窓口のイメージ"><span class="v1"></span><span class="v2"></span><span class="v3"></span><span class="v4"></span></div>
@@ -108,5 +108,7 @@
   </nav>
   <div style="width:100%">© 2026 スクワッドリー運営事務局</div>
 </div></footer>
+<script src="assets/qbox-config.js"></script>
+<script src="assets/consult-hours.js" defer></script>
 </body>
 </html>

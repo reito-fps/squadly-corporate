@@ -7,5 +7,5 @@ window.QBOX_CONFIG = /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
     }
   : {
       url: "https://htuyspbvywtnmktyvjla.supabase.co",
-      key: "", // ← 本番の anon キーを入れる
+      key: "sb_publishable_9KQig68pMC92CXIMFQQQsw_31Pj7FnP", // 本番の Publishable key（公開してよい鍵）
     };
