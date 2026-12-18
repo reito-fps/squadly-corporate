@@ -1,0 +1,25 @@
+/* 学校・部活の方へ（schools.html） */
+.sc-price { font-size: 24px; font-weight: 800; color: var(--main); margin: 4px 0 8px; }
+.sc-price span { font-size: 12px; font-weight: 400; color: #666; }
+.sc-form { margin-top: 28px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 20px; max-width: 760px; }
+.sc-form fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
+.sc-form legend { font-weight: 800; color: var(--main); margin-bottom: 8px; font-size: 17px; }
+.sc-form label { display: block; font-size: 14px; font-weight: 600; }
+.sc-form label > input:not([type=radio]):not([type=checkbox]), .sc-form label > select, .sc-form label > textarea { display: block; margin-top: 6px; }
+.sc-form input:not([type=radio]):not([type=checkbox]), .sc-form select, .sc-form textarea {
+  font: inherit; font-weight: 400; padding: 10px 12px; border: 1px solid #c9cfdc; border-radius: 10px; background: #fff; color: var(--ink); width: 100%; box-sizing: border-box;
+}
+.sc-form input:focus, .sc-form select:focus, .sc-form textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.sc-row { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
+@media (max-width: 640px) { .sc-row { grid-template-columns: 1fr; } .sc-form { padding: 18px; } }
+.req { display: inline-block; margin-left: 8px; font-size: 11px; color: #fff; background: #c0392b; border-radius: 4px; padding: 0 6px; vertical-align: middle; }
+.sc-radios, .sc-checks { display: flex; flex-wrap: wrap; gap: 10px 20px; }
+.sc-radios label, .sc-checks label, .sc-agree { display: flex !important; align-items: center; gap: 8px; font-weight: 400 !important; }
+.sc-agree { align-items: flex-start !important; }
+.sc-agree input { margin-top: 5px; }
+.sc-label { font-size: 14px; font-weight: 600; margin: 0; }
+.sc-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.sc-msg { margin: 0; font-size: 14px; min-height: 1.5em; }
+.sc-msg.err { color: #c0392b; }
+.sc-msg.ok { color: #1e7a46; font-weight: 700; }
+.sc-form button[disabled] { opacity: .6; cursor: wait; }
