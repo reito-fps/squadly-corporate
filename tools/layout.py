@@ -25,7 +25,7 @@ SRC_EN = SRC / "en"
 SITE = "https://www.squadly.jp"
 NAME = {"ja": "スクワッドリー運営事務局", "en": "Squadly Office"}
 # CSS・JS を直したら上げる（古いファイルがブラウザに残らないように）
-VER = "20261226e"
+VER = "20261226h"
 
 # メニュー: (キー, 見出し, [(パス, 絵, 名前, 説明)])
 MENUS = {
@@ -47,6 +47,7 @@ MENUS = {
         ]),
         ("trust", "安全", [
             ("/safety", "🛡️", "安全への取り組み", "しくみと判断の流れ・体験"),
+            ("/guidelines", "📘", "ガイドライン", "コミュニティ・子どもの安全・配信など"),
             ("/transparency", "📊", "透明性レポート", "通報と対応の数を公開"),
             ("/policies", "📜", "規約・方針", "ガイドラインと決まりのまとめ"),
         ]),
@@ -78,7 +79,8 @@ NAV_OF = {
     "index": "home", "services": "services", "squadly": "services", "sns": "services", "video": "services",
     "studio": "services", "consult": "services", "popup": "services",
     "students": "you", "parents": "you", "schools": "you", "creators": "you", "collab": "you", "sponsor": "you",
-    "safety": "trust", "transparency": "trust", "policies": "trust", "privacy": "trust", "terms": "trust", "streaming-guidelines": "trust",
+    "safety": "trust", "transparency": "trust", "guidelines": "trust", "community-guidelines": "trust", "child-safety": "trust",
+    "enforcement": "trust", "creator-guidelines": "trust", "event-code": "trust", "law-enforcement": "trust", "brand-guidelines": "trust", "policies": "trust", "privacy": "trust", "terms": "trust", "streaming-guidelines": "trust",
     "about": "company", "leader": "company", "roadmap": "company", "newsroom": "company", "careers": "company",
     "news": "company", "events": "company",
     "contact": "contact", "questions": "contact",

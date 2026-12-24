@@ -85,7 +85,7 @@
 
   // ── 古い形のページ（data-reveal を書いていない）も、ブロックごとに現れるようにする ──
   if (document.querySelectorAll("[data-reveal]").length < 3) {
-    document.querySelectorAll("main section > .wrap > *, main .grid > *").forEach((el, i) => {
+    document.querySelectorAll("main section > .wrap:not(.guide) > *, main .grid > *").forEach((el, i) => {
       if (!el.closest("[data-reveal]")) { el.setAttribute("data-reveal", ""); el.style.setProperty("--d", `${(i % 4) * 0.06}s`); }
     });
   }
@@ -126,7 +126,7 @@
         if (e.target.dataset.count) count(e.target);
         io.unobserve(e.target);
       }
-    }, { rootMargin: "0px 0px -10% 0px", threshold: 0.12 });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0 });
     targets.forEach((el) => io.observe(el));
   }
 
@@ -238,4 +238,35 @@
   document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(b.dataset.copy); const t = b.textContent; b.textContent = d.lang === "en" ? "Copied" : "コピーしました"; setTimeout(() => (b.textContent = t), 1400); } catch { /* 何もしない */ }
   }));
+})();
+
+// ── ガイドラインの目次: 見出しから作り、いま読んでいるところを光らせる ──
+(() => {
+  const toc = document.querySelector("[data-toc]");
+  const art = document.querySelector(".article");
+  if (!toc || !art) return;
+  const secs = [...art.querySelectorAll(":scope > section[id]")];
+  const ol = document.createElement("ol");
+  for (const s of secs) {
+    const h = s.querySelector("h2");
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = `#${s.id}`;
+    a.textContent = h ? h.textContent : s.id;
+    li.append(a);
+    ol.append(li);
+  }
+  toc.append(ol);
+  const links = [...ol.querySelectorAll("a")];
+  // 画面の上から25%の線を、いま越えている最後の見出しを「いま読んでいるところ」にする
+  let ticking = false;
+  const mark = () => {
+    ticking = false;
+    const line = innerHeight * 0.25;
+    let cur = secs[0];
+    for (const s of secs) if (s.getBoundingClientRect().top <= line) cur = s;
+    links.forEach((l) => l.classList.toggle("here", l.getAttribute("href") === `#${cur.id}`));
+  };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(mark); } }, { passive: true });
+  mark();
 })();
