@@ -63,7 +63,9 @@
       for (const child of [...node.childNodes]) {
         if (child.nodeType === 3) {
           const frag = document.createDocumentFragment();
-          for (const ch of child.textContent) {
+          // 英語は単語ごと（文字ごとにすると、単語の途中で折り返してしまう）。日本語は1文字ずつ
+          const pieces = document.documentElement.lang === "en" ? child.textContent.split(/(\s+)/) : [...child.textContent];
+          for (const ch of pieces) {
             if (ch.trim() === "") { frag.append(ch); continue; }
             const s = document.createElement("span");
             s.className = "w";
@@ -147,4 +149,93 @@
       location.href = card.dataset.href;
     });
   });
+})();
+
+// ── 2027 大型リニューアル: 明るさ・文字の大きさ・ロードマップ・安全の体験・コピー ──
+(() => {
+  const d = document.documentElement;
+  const save = (k, v) => { try { localStorage.setItem(k, v); } catch { /* 保存できなくても動かす */ } };
+
+  // 明るさ（はじめは端末の設定に合わせる。押したら覚える）
+  document.querySelectorAll("[data-theme-toggle]").forEach((b) => {
+    const sync = () => b.setAttribute("aria-pressed", String(d.dataset.theme === "dark"));
+    sync();
+    b.addEventListener("click", () => { d.dataset.theme = d.dataset.theme === "dark" ? "light" : "dark"; save("theme", d.dataset.theme); sync(); });
+  });
+  // 文字の大きさ（ふつう → 大きい → もっと大きい → ふつう）
+  document.querySelectorAll("[data-size-toggle]").forEach((b) => {
+    b.addEventListener("click", () => { const n = (Number(d.dataset.fs || 0) + 1) % 3; d.dataset.fs = String(n); save("fs", String(n)); });
+  });
+
+  // ロードマップ: 読んだところまで線が伸びる・種類で絞る
+  const road = document.querySelector(".road");
+  if (road) {
+    const tick = () => {
+      const r = road.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (innerHeight * 0.7 - r.top) / r.height));
+      road.style.setProperty("--road", p.toFixed(3));
+    };
+    addEventListener("scroll", () => requestAnimationFrame(tick), { passive: true });
+    tick();
+    document.querySelectorAll(".road-filter button").forEach((b) => b.addEventListener("click", () => {
+      const k = b.dataset.k;
+      document.querySelectorAll(".road-filter button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      road.querySelectorAll(".step").forEach((s) => { s.hidden = k !== "all" && !(s.dataset.k || "").split(" ").includes(k); });
+      tick();
+    }));
+  }
+
+  // 安全の体験: 連絡先・URL・SNS の ID を書くと止まる（このページの中だけで動く見本。どこにも送らない）
+  const ta = document.querySelector("[data-demo-text]");
+  if (ta) {
+    const out = document.querySelector("[data-demo-verdict]");
+    const view = document.querySelector("[data-demo-view]");
+    const ja = d.lang !== "en";
+    const rules = [
+      [/(0\d{1,4}[-ー−\s]?\d{1,4}[-ー−\s]?\d{3,4})/g, ja ? "電話番号" : "phone number"],
+      [/[\w.+-]+@[\w-]+\.[\w.-]+/g, ja ? "メールアドレス" : "email address"],
+      [/https?:\/\/\S+|www\.\S+/gi, "URL"],
+      [/(line|ライン|インスタ|insta|discord|ディスコ|x\s?id|twitter|tiktok)\s*[:：]?\s*@?[\w.]{2,}/gi, ja ? "ほかの SNS の ID" : "other social media ID"],
+      [/(?:\bid|ＩＤ|アイディー|ユーザー名)\s*[:：は]?\s*@?[A-Za-z0-9_.]{3,}/gi, ja ? "ほかの SNS の ID" : "other social media ID"],
+      [/(?<![\w.])@[A-Za-z0-9_.]{3,}/g, ja ? "SNS の ID" : "social media handle"],
+    ];
+    const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const check = () => {
+      const text = ta.value;
+      const hits = new Set();
+      let marked = esc(text);
+      for (const [re, label] of rules) {
+        if (re.test(text)) {
+          hits.add(label);
+          re.lastIndex = 0;
+          marked = marked.replace(new RegExp(re.source, re.flags), (m) => `<mark>${m}</mark>`);
+        }
+        re.lastIndex = 0;
+      }
+      view.innerHTML = marked || (ja ? "（ここに送る前の文が出ます）" : "(Your message preview)");
+      if (!text.trim()) { out.className = "verdict"; out.textContent = ""; return; }
+      if (hits.size) { out.className = "verdict ng"; out.textContent = ja ? `送れません: ${[...hits].join("・")}が入っています。Squadly では、連絡先を外に出さないようにしています。` : `Blocked: contains ${[...hits].join(", ")}. Squadly keeps contact details from leaving the app.`; }
+      else { out.className = "verdict ok"; out.textContent = ja ? "送れます（実際のサービスでは、このあと AI と人の確認もあります）" : "OK to send (in the real app, AI and human review also apply)"; }
+    };
+    ta.addEventListener("input", check);
+    check();
+  }
+  const age = document.querySelector("[data-demo-age]");
+  if (age) {
+    const draw = () => {
+      const teen = age.value === "teen";
+      document.querySelectorAll(".zone").forEach((z) => z.classList.toggle("on", (z.dataset.zone === "teen") === teen));
+      const note = document.querySelector("[data-demo-zone-note]");
+      if (note) note.textContent = d.lang === "en"
+        ? (teen ? "You can only see and talk with students aged 13–18. Adults cannot find you." : "You can only see adults (18+). Teen students are hidden from you.")
+        : (teen ? "中高生のエリアの人とだけ、見たり話したりできます。大人からは見つけられません。" : "大学生以上のエリアの人とだけつながれます。中高生は見えません。");
+    };
+    age.addEventListener("change", draw);
+    draw();
+  }
+
+  // 色の番号などをコピー
+  document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); const t = b.textContent; b.textContent = d.lang === "en" ? "Copied" : "コピーしました"; setTimeout(() => (b.textContent = t), 1400); } catch { /* 何もしない */ }
+  }));
 })();
