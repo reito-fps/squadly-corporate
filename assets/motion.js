@@ -215,7 +215,7 @@
       view.innerHTML = marked || (ja ? "（ここに送る前の文が出ます）" : "(Your message preview)");
       if (!text.trim()) { out.className = "verdict"; out.textContent = ""; return; }
       if (hits.size) { out.className = "verdict ng"; out.textContent = ja ? `送れません: ${[...hits].join("・")}が入っています。Squadly では、連絡先を外に出さないようにしています。` : `Blocked: contains ${[...hits].join(", ")}. Squadly keeps contact details from leaving the app.`; }
-      else { out.className = "verdict ok"; out.textContent = ja ? "送れます（実際のサービスでは、このあと AI と人の確認もあります）" : "OK to send (in the real app, AI and human review also apply)"; }
+      else { out.className = "verdict ok"; out.textContent = ja ? "送れます（実際のサービスでは、このほかにも自動の確認と、通報への運営の対応があります）" : "OK to send (the real app also runs other automatic checks, and staff act on reports)"; }
     };
     ta.addEventListener("input", check);
     check();
@@ -227,7 +227,7 @@
       document.querySelectorAll(".zone").forEach((z) => z.classList.toggle("on", (z.dataset.zone === "teen") === teen));
       const note = document.querySelector("[data-demo-zone-note]");
       if (note) note.textContent = d.lang === "en"
-        ? (teen ? "You can only see and talk with students aged 13–18. Adults cannot find you." : "You can only see adults (18+). Teen students are hidden from you.")
+        ? (teen ? "You can only see and talk with students aged 13–17. Adults cannot find you." : "You can only see adults (18+). Teen students are hidden from you.")
         : (teen ? "中高生のエリアの人とだけ、見たり話したりできます。大人からは見つけられません。" : "大学生以上のエリアの人とだけつながれます。中高生は見えません。");
     };
     age.addEventListener("change", draw);

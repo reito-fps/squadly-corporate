@@ -25,7 +25,7 @@ SRC_EN = SRC / "en"
 SITE = "https://www.squadly.jp"
 NAME = {"ja": "スクワッドリー運営事務局", "en": "Squadly Office"}
 # CSS・JS を直したら上げる（古いファイルがブラウザに残らないように）
-VER = "20261226h"
+VER = "20261226i"
 
 # メニュー: (キー, 見出し, [(パス, 絵, 名前, 説明)])
 MENUS = {
