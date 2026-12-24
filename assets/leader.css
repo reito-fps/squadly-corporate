@@ -1,0 +1,74 @@
+/* 運営責任者のページ（/leader）: 手書き風
+   字: Zen Kurenaido（Google Fonts）。読めないときは、ふつうの字で出る */
+.hand, .hand * { font-family: "Zen Kurenaido", "Yomogi", "Hiragino Maru Gothic ProN", "Yu Gothic UI", sans-serif; }
+.leader-hero { padding: clamp(64px, 9vw, 112px) 0 clamp(48px, 7vw, 88px); background: radial-gradient(900px 420px at 85% -10%, #e9efff, transparent 60%), #fffdf6; overflow: hidden; position: relative; }
+.leader-hero .wrap { display: grid; grid-template-columns: 300px 1fr; gap: 56px; align-items: center; }
+@media (max-width: 820px) { .leader-hero .wrap { grid-template-columns: 1fr; justify-items: center; text-align: center; } }
+
+/* 写真（ないあいだはアイコン）。ポラロイドの写真のように少し傾けて、テープで留める */
+.portrait { position: relative; width: 280px; background: #fff; padding: 14px 14px 52px; box-shadow: 0 18px 40px -18px rgba(30, 42, 74, .45); transform: rotate(-3deg); transition: transform .6s var(--ease); }
+.portrait:hover { transform: rotate(0deg) scale(1.02); }
+.portrait .frame { position: relative; aspect-ratio: 1; overflow: hidden; background: #f3f1ea; }
+.portrait .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.portrait figcaption { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font-size: 22px; color: var(--main); }
+.tape { position: absolute; width: 110px; height: 30px; background: rgba(255, 214, 122, .75); top: -14px; left: 50%; transform: translateX(-50%) rotate(-4deg); box-shadow: 0 2px 4px rgba(0, 0, 0, .06); }
+.tape.r { left: auto; right: -26px; top: 20px; transform: rotate(38deg); width: 80px; background: rgba(143, 177, 255, .6); }
+
+.leader-hero .role { font-size: 20px; color: var(--accent); margin: 0 0 4px; }
+.leader-hero h1 { font-size: clamp(40px, 6vw, 68px); margin: 0; line-height: 1.2; }
+.leader-hero h1 small { display: block; font-size: .42em; color: var(--soft); margin-top: 6px; }
+.leader-hero .intro { font-size: 20px; line-height: 1.9; color: #333; margin: 20px 0 0; max-width: 640px; }
+
+/* ペンの下線（スクロールで描かれる） */
+.pen { position: relative; display: inline-block; }
+.pen svg { position: absolute; left: -4%; bottom: -14px; width: 108%; height: 20px; overflow: visible; }
+.pen path { fill: none; stroke: #ff7a59; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 600; stroke-dashoffset: 600; transition: stroke-dashoffset 1.4s var(--ease) .3s; }
+.in .pen path, .pen.in path { stroke-dashoffset: 0; }
+
+/* ノートの紙のメッセージ */
+.letter-wrap { padding: clamp(56px, 8vw, 104px) 0; background: #f4f1e8; }
+.letter { position: relative; max-width: 820px; margin: 0 auto; background: #fffef9; padding: 56px clamp(24px, 6vw, 72px) 64px clamp(40px, 8vw, 96px); box-shadow: 0 24px 50px -28px rgba(30, 42, 74, .45); border-radius: 4px;
+  background-image: linear-gradient(90deg, transparent calc(clamp(40px, 8vw, 96px) - 22px), rgba(255, 122, 89, .35) calc(clamp(40px, 8vw, 96px) - 22px), rgba(255, 122, 89, .35) calc(clamp(40px, 8vw, 96px) - 20px), transparent calc(clamp(40px, 8vw, 96px) - 20px)),
+    repeating-linear-gradient(transparent 0 47px, rgba(47, 111, 237, .16) 47px 48px);
+  background-position: 0 0, 0 40px; }
+.letter .tape { top: -16px; }
+.letter h2 { font-size: clamp(30px, 4vw, 42px); margin: 0 0 24px; line-height: 1.4; color: var(--main); }
+.letter p { font-size: clamp(19px, 2.1vw, 22px); line-height: 48px; margin: 0 0 48px; color: #2a2a2a; }
+.letter p:last-of-type { margin-bottom: 24px; }
+.letter .mark { background: linear-gradient(transparent 58%, rgba(255, 214, 122, .7) 58%); padding: 0 2px; }
+.sign { text-align: right; margin-top: 8px; }
+.sign .date { font-size: 18px; color: var(--soft); display: block; }
+.sign .name { font-size: clamp(32px, 4.4vw, 46px); color: var(--main); display: inline-block; transform: rotate(-3deg); margin-top: 4px; }
+.sign .who { display: block; font-size: 16px; color: var(--soft); margin-top: 2px; }
+
+/* 文字が、書いていくように現れる（1段落ずつ） */
+/* 隠しているあいだは clip-path を使わない（使うと、画面に入ったことをブラウザが見つけられない） */
+.js .letter [data-ink] { opacity: 0; filter: blur(3px); }
+.js .letter [data-ink].in { animation: write 1.6s var(--ease) var(--d, 0s) both; }
+@keyframes write { 0% { opacity: 0; filter: blur(3px); clip-path: inset(0 100% 0 0); } 30% { opacity: 1; } 100% { opacity: 1; filter: none; clip-path: inset(0 0 0 0); } }
+
+/* 担当していること: 付せん */
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 26px; margin-top: 36px; }
+.note { position: relative; padding: 26px 22px 24px; min-height: 190px; box-shadow: 0 12px 22px -14px rgba(0, 0, 0, .35); transition: transform .4s var(--ease); }
+.note:nth-child(4n+1) { background: #fff4b8; transform: rotate(-2deg); }
+.note:nth-child(4n+2) { background: #ffe0e6; transform: rotate(1.5deg); }
+.note:nth-child(4n+3) { background: #dff5e9; transform: rotate(-1deg); }
+.note:nth-child(4n+4) { background: #e4ecff; transform: rotate(2deg); }
+.note:hover { transform: rotate(0) translateY(-4px); }
+.note::before { content: ""; position: absolute; top: -10px; left: 50%; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ff8a8a, #d63b3b); transform: translateX(-50%); box-shadow: 0 3px 4px rgba(0, 0, 0, .25); }
+.note h3 { font-size: 24px; margin: 0 0 8px; color: #222; }
+.note p { font-size: 18px; line-height: 1.7; margin: 0; color: #333; }
+.note a { color: #1d4fc4; }
+
+/* よく聞かれること（手書きの吹き出し） */
+.qa { display: grid; gap: 18px; margin-top: 32px; max-width: 860px; }
+.qa .q, .qa .a { position: relative; padding: 14px 20px; border-radius: 18px; font-size: 20px; line-height: 1.7; max-width: 88%; }
+.qa .q { background: #eef3ff; justify-self: start; border-bottom-left-radius: 4px; }
+.qa .a { background: #fff; border: 2px dashed #c9d3ea; justify-self: end; border-bottom-right-radius: 4px; }
+.qa .a b { color: var(--accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .letter [data-ink] { opacity: 1; filter: none; clip-path: none; animation: none; }
+  .pen path { stroke-dashoffset: 0; }
+  .portrait, .note { transform: none !important; }
+}

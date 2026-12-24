@@ -21,7 +21,7 @@ SRC = ROOT / "tools" / "src"
 SITE = "https://www.squadly.jp"
 NAME = "スクワッドリー運営事務局"
 # CSS・JS を直したら上げる（古いファイルがブラウザに残らないように）
-VER = "20261224"
+VER = "20261225"
 
 SERVICES = [
     ("squadly", "🎮", "Squadly", "学生のためのゲーム仲間探し"),
@@ -30,14 +30,13 @@ SERVICES = [
     ("studio", "🎙️", "Squadly Studio", "クリエイターの高音質コラボ通話"),
     ("consult", "🤝", "Squadly 相談窓口", "子どもと先生の無料チャット相談"),
     ("schools", "🏫", "学校・部活の方へ", "部活パックと講習会"),
-    ("shokudo", "🍚", "子ども食堂", "ひとりでも来られる食堂（準備中）"),
     ("popup", "🛍️", "ポップアップストア", "グッズと期間限定のお店（準備中）"),
 ]
 
 # 名前 → ヘッダーで光らせる項目
 NAV_OF = {
     "index": "home", "services": "services", "squadly": "services", "sns": "services", "video": "services",
-    "studio": "services", "consult": "services", "schools": "services", "shokudo": "services", "popup": "services", "safety": "safety",
+    "studio": "services", "consult": "services", "schools": "services", "popup": "services", "safety": "safety",
     "about": "about", "leader": "about", "careers": "careers", "news": "news", "events": "news",
     "contact": "contact", "questions": "contact",
 }

@@ -113,7 +113,7 @@
     requestAnimationFrame(tick);
   };
 
-  const targets = document.querySelectorAll("[data-reveal], [data-count]");
+  const targets = document.querySelectorAll("[data-reveal], [data-count], [data-ink], .pen");
   if (!("IntersectionObserver" in window) || reduce) {
     targets.forEach((el) => { el.classList.add("in"); if (el.dataset.count) count(el); });
   } else {

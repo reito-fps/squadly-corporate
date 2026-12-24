@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="山﨑 亮汰（れいと）のアイコン">
+  <!-- 運営責任者のアイコン（手描き風）。写真ができたら photo.jpg を置けば、ページでは写真が優先される -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2f6fed"/><stop offset=".6" stop-color="#5a4fe6"/><stop offset="1" stop-color="#7c5cff"/>
+    </linearGradient>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="7"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="120" fill="#fffdf6"/>
+  <!-- ふちの手描きの丸（2重にずらして、ペンで描いたように） -->
+  <g filter="url(#rough)">
+    <circle cx="256" cy="256" r="196" fill="url(#bg)"/>
+    <circle cx="258" cy="252" r="208" fill="none" stroke="#1e2a4a" stroke-width="9" stroke-linecap="round" stroke-dasharray="1180 60"/>
+    <circle cx="252" cy="260" r="214" fill="none" stroke="#1e2a4a" stroke-width="4" stroke-linecap="round" opacity=".45" stroke-dasharray="300 40 520 30"/>
+  </g>
+  <!-- 「R」を筆の線で（フォントに頼らない） -->
+  <g fill="none" stroke="#fffdf6" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)">
+    <path d="M196 352 C194 300 197 228 200 160" stroke-width="30"/>
+    <path d="M200 164 C250 150 316 156 322 206 C327 250 270 268 206 262" stroke-width="28"/>
+    <path d="M236 266 C262 300 290 330 330 358" stroke-width="30"/>
+  </g>
+  <!-- 小さなきらめき -->
+  <g stroke="#ffd27a" stroke-width="10" stroke-linecap="round">
+    <path d="M376 140 v34 M359 157 h34"/>
+  </g>
+  <circle cx="140" cy="372" r="9" fill="#19b48a"/>
+</svg>
