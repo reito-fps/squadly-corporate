@@ -1,0 +1,72 @@
+/* Squadly 学校向け資料（school-guide.html）。画面でも、A4 の印刷でも読みやすく */
+.sg { background: var(--tint); padding-bottom: 64px; }
+.sg-actions { position: sticky; top: 72px; z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.sg-actions .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-top: 12px; padding-bottom: 12px; }
+.sg-actions .muted { font-size: 13px; }
+.sg-doc { max-width: 860px; margin: 32px auto 0; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: clamp(28px, 5vw, 64px); box-shadow: 0 20px 50px -30px rgba(30, 42, 74, .35); line-height: 1.85; }
+.sg-cover { border-bottom: 3px solid var(--main); padding-bottom: 32px; margin-bottom: 32px; }
+.sg-kicker { color: var(--accent); font-weight: 800; letter-spacing: .15em; font-size: 13px; margin: 0; }
+.sg-cover h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.25; margin: 8px 0 6px; color: var(--main); }
+.sg-sub { font-size: 18px; color: var(--soft); margin: 0 0 24px; }
+.sg-meta { display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; font-size: 14px; margin: 0 0 20px; }
+.sg-meta dt { font-weight: 800; color: var(--main); }
+.sg-meta dd { margin: 0; }
+.sg-note { font-size: 13px; background: #fff8e6; border: 1px solid #f2d58a; border-radius: 12px; padding: 12px 14px; margin: 0; }
+.sg-toc { background: var(--tint); border-radius: 14px; padding: 20px 24px; margin-bottom: 40px; }
+.sg-toc h2 { font-size: 18px; margin: 0 0 8px; }
+.sg-toc ol { columns: 2; column-gap: 32px; margin: 0; padding-left: 1.4em; }
+.sg-toc a { color: var(--ink); text-decoration: none; }
+.sg-toc a:hover { color: var(--accent); text-decoration: underline; }
+.sg-sec { margin: 44px 0 0; }
+.sg-sec h2 { display: flex; align-items: center; gap: 12px; font-size: 24px; color: var(--main); border-bottom: 1px solid var(--line); padding-bottom: 10px; margin: 0 0 16px; }
+.sg-sec h2 span { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--main); color: #fff; font-size: 16px; flex: none; }
+.sg-sec ul { padding-left: 1.3em; }
+.sg-sec li { margin: 6px 0; }
+.sg-small { font-size: 13px; color: var(--soft); }
+.sg-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14.5px; }
+.sg-table th, .sg-table td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+.sg-table th { background: var(--tint); color: var(--main); white-space: nowrap; }
+.sg-table td:first-child { font-weight: 700; white-space: nowrap; }
+.sg-two td:first-child { font-weight: 400; white-space: normal; }
+.sg-two th:first-child { color: #1e7a46; }
+.sg-two th:last-child { color: #c0392b; }
+.sg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 16px; }
+.sg-box { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+.sg-box h3 { font-size: 16px; margin: 0 0 4px; color: var(--main); }
+.sg-box p { margin: 0; font-size: 14px; }
+.sg-steps { list-style: none; counter-reset: s; padding: 0; margin: 16px 0 0; }
+.sg-steps li { counter-increment: s; position: relative; padding: 0 0 18px 52px; border-left: 2px solid var(--line); margin-left: 17px; }
+.sg-steps li:last-child { border-left-color: transparent; }
+.sg-steps li::before { content: counter(s); position: absolute; left: -18px; top: 0; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 800; }
+.sg-steps b { display: block; color: var(--main); }
+.sg-steps span { font-size: 14px; }
+.sg-faq dt { font-weight: 800; color: var(--main); margin-top: 16px; }
+.sg-faq dd { margin: 4px 0 0; padding-left: 1.2em; border-left: 3px solid var(--tint); }
+.sg-contact { background: var(--tint); border-radius: 14px; padding: 20px 24px; }
+@media (max-width: 640px) { .sg-grid { grid-template-columns: 1fr; } .sg-toc ol { columns: 1; } .sg-table td:first-child { white-space: normal; } }
+
+/* 暗い画面 */
+[data-theme="dark"] .sg-note { background: #2a2410; border-color: #5c4d1d; }
+[data-theme="dark"] .sg-two th:first-child { color: #6fd39b; }
+[data-theme="dark"] .sg-two th:last-child { color: #ff8a8a; }
+
+/* 印刷（A4）: いつも明るい色で */
+@page { size: A4; margin: 16mm 15mm 18mm; }
+@media print {
+  .site-header, .site-footer, .skip, .no-print { display: none !important; }
+  html, body { background: #fff !important; color: #1a1a1a !important; }
+  html[data-theme] { --bg: #fff; --main: #1e2a4a; --ink: #1a1a1a; --soft: #5b6475; --line: #d9dde6; --tint: #f2f4f9; --accent: #2f6fed; --surface: #fff; }
+  .sg { background: #fff; padding: 0; }
+  .sg-doc { max-width: none; margin: 0; border: 0; border-radius: 0; box-shadow: none; padding: 0; font-size: 10.5pt; line-height: 1.7; }
+  .sg-cover { min-height: 230mm; display: flex; flex-direction: column; justify-content: center; break-after: page; }
+  .sg-toc { break-after: page; }
+  .sg-sec { break-inside: auto; margin-top: 24px; }
+  .sg-sec h2 { break-after: avoid; }
+  .sg-table { break-inside: auto; }
+  .sg-table tr, .sg-box, .sg-steps li, .sg-faq dt, .sg-faq dd { break-inside: avoid; }
+  .sg-table thead { display: table-header-group; }
+  .sg-note { background: #fff8e6 !important; border-color: #f2d58a !important; color: #1a1a1a; }
+  .sg-two th:first-child { color: #1e7a46 !important; } .sg-two th:last-child { color: #c0392b !important; }
+  .sg-sec a { color: inherit; text-decoration: none; }
+  #s3, #s6, #s8, #s10 { break-before: page; }
+}
