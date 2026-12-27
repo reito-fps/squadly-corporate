@@ -1,0 +1,47 @@
+<!-- title: パートナー -->
+<!-- desc: Squadly の運営が確かめた、ゲームサーバー・コミュニティと、ストリーマー・VTuber のパートナーです。 -->
+<!-- nav: you -->
+<div class="page-head"><div class="wrap">
+  <p class="crumbs"><a href="/">トップ</a> / パートナー</p>
+  <span class="eyebrow">Partners</span>
+  <h1>パートナー</h1>
+  <p class="lead">Squadly の運営が、運営されている方・ルール・中高生を守るしくみを確かめた、ゲームサーバー・コミュニティと、ストリーマー・VTuber です。いっしょに大会やイベントを開いています。</p>
+</div></div>
+<section><div class="wrap">
+  <div id="partners" aria-live="polite"><p class="muted">読みこみ中…</p></div>
+  <p class="muted" style="font-size:13px;margin-top:28px">ここに出ているのは、だれでも入れるパートナーだけです。パートナーのサーバーやチャンネルは、Squadly の外のサービスです。知らない人に個人情報を教えたり、お金を払ったりしないでください。困ったことがあったら <a href="/contact?category=safety">お知らせください</a>。</p>
+  <div class="cta" style="margin-top:48px"><div><h2>パートナーになりたい方へ</h2><p>サーバー・コミュニティの運営の方（個人・会社）と、配信者の方を募集しています。お金のやりとりのない、紹介のしくみです。</p></div><a class="btn" href="/partner-apply">申し込む</a></div>
+</div></section>
+<script src="/assets/qbox-config.js"></script>
+<script src="/assets/forms.js"></script>
+<script>
+(async () => {
+  const box = document.getElementById("partners");
+  const KIND = { server: "Game server / Community", creator: "Streamer / VTuber" };
+  const KIND_JA = { server: "ゲームサーバー・コミュニティ", creator: "ストリーマー・VTuber" };
+  try {
+    const list = await window.SquadlyRpc("partners_list", {});
+    if (!list || !list.length) { box.innerHTML = '<p class="muted">いまはパートナーはいません。</p>'; return; }
+    box.replaceChildren(...["server", "creator"].map((k) => {
+      const items = list.filter((p) => p.kind === k);
+      if (!items.length) return document.createDocumentFragment();
+      const sec = document.createElement("div");
+      sec.style.marginBottom = "48px";
+      const h = document.createElement("h2"); h.textContent = KIND_JA[k];
+      const en = document.createElement("span"); en.className = "num"; en.textContent = KIND[k].toUpperCase();
+      const grid = document.createElement("div"); grid.className = "grid-3"; grid.style.marginTop = "18px";
+      items.forEach((p) => {
+        const a = document.createElement("a");
+        a.className = "card"; a.href = `https://app.squadly.jp/partners/${encodeURIComponent(p.slug)}`; a.rel = "noopener"; a.style.textDecoration = "none"; a.style.color = "inherit";
+        const t = document.createElement("h3"); t.textContent = p.name;
+        const s = document.createElement("p"); s.textContent = p.summary || "";
+        const m = document.createElement("p"); m.className = "muted"; m.style.fontSize = "12px";
+        m.textContent = [(p.games || []).join("・"), p.operator_type === "company" ? "会社" : "個人"].filter(Boolean).join(" ／ ");
+        a.append(t, s, m); grid.append(a);
+      });
+      sec.append(en, h, grid);
+      return sec;
+    }));
+  } catch (e) { box.innerHTML = '<p class="muted">いまは読みこめません。時間をおいて開いてください。</p>'; }
+})();
+</script>
