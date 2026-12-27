@@ -1,0 +1,39 @@
+<!-- title: 保護者の方の相談窓口 -->
+<!-- desc: お子さまの Squadly の利用について、保護者の方のご相談を受け付けます。 -->
+<!-- nav: contact -->
+<div class="page-head"><div class="wrap">
+  <p class="crumbs"><a href="/">トップ</a> / <a href="/contact">お問い合わせ</a> / 保護者の方</p>
+  <span class="eyebrow">For parents</span>
+  <h1>保護者の方の相談窓口</h1>
+  <p class="lead">お子さまの利用・同意・課金・アカウント・トラブルについて、保護者の方からのご相談を受け付けます。安全にかかわるご相談は最優先で確認します。</p>
+</div></div>
+<section><div class="wrap">
+  <nav class="tabs-v2" aria-label="お問い合わせの種類">
+    <a href="/contact">ご質問・ご相談</a><a href="/parents-contact" aria-current="page">保護者の方</a><a href="/partner-apply">パートナーの申し込み</a><a href="/jobs-post">求人の掲載</a><a href="/collab">コラボ・出演</a>
+  </nav>
+  <form class="form-v2" data-rpc="submit_parent_inquiry" data-done="受け付けました。確認のメールを送りました。">
+    <label>ご相談の種類
+      <select name="p_topic" required>
+        <option value="safety">安全・トラブル</option><option value="consent">保護者の同意</option><option value="billing">課金・返金（未成年者の取消しを含む）</option>
+        <option value="account">アカウント（止めたい・消したい）</option><option value="usage">使い方・しくみ</option><option value="other">その他</option>
+      </select>
+    </label>
+    <div class="row2">
+      <label>お名前<input name="p_name" maxlength="100" autocomplete="name"></label>
+      <label>お子さまとの続き柄
+        <select name="p_relation" required><option value="mother">母</option><option value="father">父</option><option value="guardian">保護者（親以外）</option><option value="other">その他</option></select>
+      </label>
+    </div>
+    <div class="row2">
+      <label>メールアドレス <small>（返信先・必須）</small><input name="p_email" type="email" maxlength="254" required autocomplete="email"></label>
+      <label>お子さまの Squadly の ID <small>（わかれば）</small><input name="p_child_handle" maxlength="50"></label>
+    </div>
+    <label class="check"><input type="checkbox" name="p_urgent"> いま、お子さまの安全が心配です（急ぎ）</label>
+    <label>ご相談の内容 <small>（10〜4,000文字）</small><textarea name="p_body" rows="9" minlength="10" maxlength="4000" required></textarea></label>
+    <p class="err" role="alert"></p>
+    <div><button class="btn btn-primary" type="submit">送る</button></div>
+    <p class="muted" style="font-size:13px">身の危険があるときは、まず 110番 へ。課金の取消しは <a href="https://app.squadly.jp/refunds">返金の申し込み</a> からもできます。</p>
+  </form>
+</div></section>
+<script src="/assets/qbox-config.js"></script>
+<script src="/assets/forms.js" defer></script>

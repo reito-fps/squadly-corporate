@@ -1,0 +1,40 @@
+<!-- title: お問い合わせ -->
+<!-- desc: Squadly とスクワッドリー運営事務局へのお問い合わせ。使い方・不具合・課金・安全の相談・取材・コラボ・個人情報の請求をこちらで受け付けます。 -->
+<!-- nav: contact -->
+<div class="page-head"><div class="wrap">
+  <p class="crumbs"><a href="/">トップ</a> / お問い合わせ</p>
+  <span class="eyebrow">Contact</span>
+  <h1>お問い合わせ</h1>
+  <p class="lead">Squadly と運営事務局へのお問い合わせは、すべてこのページで受け付けます。返信は原則3営業日以内に、メールでお送りします。</p>
+</div></div>
+<section><div class="wrap">
+  <nav class="tabs-v2" aria-label="お問い合わせの種類">
+    <a href="/contact" aria-current="page">ご質問・ご相談</a><a href="/parents-contact">保護者の方</a><a href="/partner-apply">パートナーの申し込み</a><a href="/jobs-post">求人の掲載</a><a href="/collab">コラボ・出演</a>
+  </nav>
+  <div class="help" style="margin-bottom:32px"><strong>身の危険があるとき・いますぐ助けがほしいとき</strong>は、まず <strong>110</strong>番（警察）、<strong>189</strong>（児童相談所・24時間）、<strong>0120-0-78310</strong>（24時間子供SOSダイヤル）へ。</div>
+  <form class="form-v2" data-rpc="submit_inquiry" data-done="受け付けました。確認のメールを送りました。メールのリンクから、やりとりの続きを見られます。">
+    <label>お問い合わせの種類
+      <select name="p_category" required>
+        <option value="usage">使い方</option><option value="bug">不具合</option><option value="billing">課金・支払い・返金</option>
+        <option value="safety">安全・トラブルの相談（最優先で確認します）</option><option value="privacy">個人情報の開示・削除</option>
+        <option value="disclosure">特定商取引法の表示の開示</option><option value="press">取材・提携・講演</option>
+        <option value="recruit">採用</option><option value="collab">コラボ・出演</option><option value="other">その他</option>
+      </select>
+    </label>
+    <div class="row2">
+      <label>お名前 <small>（ニックネームでも大丈夫です）</small><input name="p_name" maxlength="100" autocomplete="name"></label>
+      <label>メールアドレス <small>（返信先・必須）</small><input name="p_email" type="email" maxlength="254" required autocomplete="email"></label>
+    </div>
+    <label>Squadly の ID <small>（あれば。@ のあとの名前）</small><input name="p_user_handle" maxlength="50"></label>
+    <div data-show-when="p_category=disclosure" class="row2">
+      <label>郵送先のお名前<input name="p_postal_name" maxlength="100"></label>
+      <label>郵送先の住所<input name="p_postal_address" maxlength="300"></label>
+    </div>
+    <label>内容 <small>（10〜4,000文字。パスワードやカードの番号は書かないでください）</small><textarea name="p_body" rows="9" minlength="10" maxlength="4000" required></textarea></label>
+    <p class="err" role="alert"></p>
+    <div><button class="btn btn-primary" type="submit">送る</button></div>
+    <p class="muted" style="font-size:13px">いただいた内容は、お問い合わせへの対応のためだけに使います（<a href="/privacy">プライバシーポリシー</a>）。運営からパスワードやログインのコードをお聞きすることはありません。</p>
+  </form>
+</div></section>
+<script src="/assets/qbox-config.js"></script>
+<script src="/assets/forms.js" defer></script>

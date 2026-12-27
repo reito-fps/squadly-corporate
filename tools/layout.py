@@ -25,7 +25,7 @@ SRC_EN = SRC / "en"
 SITE = "https://www.squadly.jp"
 NAME = {"ja": "スクワッドリー運営事務局", "en": "Squadly Office"}
 # CSS・JS を直したら上げる（古いファイルがブラウザに残らないように）
-VER = "20261226i"
+VER = "20261227a"
 
 # メニュー: (キー, 見出し, [(パス, 絵, 名前, 説明)])
 MENUS = {
@@ -74,6 +74,9 @@ MENUS = {
     ],
 }
 
+# メニューの英語の見出し（日本語は小さく下に出す）
+EN_LABEL = {"services": "Service", "you": "For you", "trust": "Safety", "company": "Company"}
+
 # 名前 → ヘッダーで光らせるメニュー（ソースの <!-- nav: --> が優先）
 NAV_OF = {
     "index": "home", "services": "services", "squadly": "services", "sns": "services", "video": "services",
@@ -109,8 +112,11 @@ def header(cur: str, lang: str, alt: str) -> str:
         links = "".join(
             f'<a href="{p}"><span class="ico" aria-hidden="true">{i}</span><b>{n}</b><small>{d}</small></a>' for p, i, n, d in items
         )
-        parts.append(f'<div class="has-menu"><button class="menu-btn" type="button" aria-expanded="false"{here}>{label}</button><div class="mega">{links}</div></div>')
+        en = EN_LABEL.get(key, label) if lang == "ja" else label
+        sub = f"<small>{label}</small>" if lang == "ja" else ""
+        parts.append(f'<div class="has-menu"><button class="menu-btn" type="button" aria-expanded="false"{here}>{en}{sub}</button><div class="mega">{links}</div></div>')
     contact = "/contact" if lang == "ja" else "/en/about#contact"
+    t = dict(t, contact="CONTACT" if lang == "ja" else t["contact"])
     here_c = ' aria-current="page"' if cur == "contact" else ""
     tools = (
         '<div class="tools">'

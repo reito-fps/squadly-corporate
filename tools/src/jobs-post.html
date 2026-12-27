@@ -1,0 +1,30 @@
+<!-- title: 求人の掲載のお申し込み -->
+<!-- desc: ゲーム・e スポーツ・配信の会社の方へ。Squadly の「仕事・インターン」に、学生向けの求人を載せるお申し込み。 -->
+<!-- nav: contact -->
+<div class="page-head"><div class="wrap">
+  <p class="crumbs"><a href="/">トップ</a> / <a href="/contact">お問い合わせ</a> / 求人の掲載</p>
+  <span class="eyebrow">Jobs</span>
+  <h1>求人の掲載のお申し込み</h1>
+  <p class="lead">ゲーム・e スポーツ・配信にかかわる会社の、学生（大学生・専門学校生など）向けのアルバイト・インターン・説明会・新卒の求人を、Squadly の「<a href="https://app.squadly.jp/jobs" style="color:#fff">仕事・インターン</a>」に載せられます。運営が会社と内容を確かめてから載せます。</p>
+</div></div>
+<section><div class="wrap">
+  <nav class="tabs-v2" aria-label="お問い合わせの種類">
+    <a href="/contact">ご質問・ご相談</a><a href="/parents-contact">保護者の方</a><a href="/partner-apply">パートナーの申し込み</a><a href="/jobs-post" aria-current="page">求人の掲載</a><a href="/collab">コラボ・出演</a>
+  </nav>
+  <form class="form-v2" data-rpc="board_job_request" data-done="受け付けました。確認のメールを送りました。運営から、ご連絡します。">
+    <div class="row2">
+      <label>会社の名前<input name="p_company" maxlength="60" required></label>
+      <label>会社のサイト<input name="p_url" type="url" value="https://" maxlength="200" required></label>
+    </div>
+    <div class="row2">
+      <label>ご担当の方のお名前<input name="p_person" maxlength="40" required></label>
+      <label>メールアドレス <small>（会社のもの）</small><input name="p_email" type="email" maxlength="254" required autocomplete="email"></label>
+    </div>
+    <label>載せたい求人 <small>（10〜3,000文字）</small><textarea name="p_detail" rows="8" minlength="10" maxlength="3000" required placeholder="仕事の内容・種類・場所・お給料・期間・応募のページの URL など"></textarea></label>
+    <p class="err" role="alert"></p>
+    <div><button class="btn btn-primary" type="submit">申し込む</button></div>
+    <p class="muted" style="font-size:13px">応募は会社のページで行います。Squadly は応募した人の個人情報を受け取りません。</p>
+  </form>
+</div></section>
+<script src="/assets/qbox-config.js"></script>
+<script src="/assets/forms.js" defer></script>

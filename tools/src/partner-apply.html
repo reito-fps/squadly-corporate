@@ -1,0 +1,41 @@
+<!-- title: パートナーの申し込み -->
+<!-- desc: ゲームサーバー・コミュニティの運営の方（個人・会社）と、ストリーマー・VTuber の方の、Squadly パートナーの申し込み。 -->
+<!-- nav: contact -->
+<div class="page-head"><div class="wrap">
+  <p class="crumbs"><a href="/">トップ</a> / <a href="/contact">お問い合わせ</a> / パートナー</p>
+  <span class="eyebrow">Partner</span>
+  <h1>パートナーの申し込み</h1>
+  <p class="lead">ゲームサーバー・コミュニティの運営の方（個人・会社）と、ストリーマー・VTuber の方が申し込めます。運営が確かめてから、Squadly の中にパートナーのページを作ります。お金のやりとりのない、紹介のしくみです。</p>
+</div></div>
+<section><div class="wrap">
+  <nav class="tabs-v2" aria-label="お問い合わせの種類">
+    <a href="/contact">ご質問・ご相談</a><a href="/parents-contact">保護者の方</a><a href="/partner-apply" aria-current="page">パートナーの申し込み</a><a href="/jobs-post">求人の掲載</a><a href="/collab">コラボ・出演</a>
+  </nav>
+  <p class="lead" style="margin-bottom:28px">確かめること：運営されている方・ルール（いやがらせ・差別・出会い目的・賭けの禁止と、通報の窓口）。中高生も入れる場合は、大人と中高生が個別にやりとりしないしくみと、課金でゲームの有利を売っていないこと。<a href="https://app.squadly.jp/partners">パートナーの一覧</a></p>
+  <form class="form-v2" data-rpc="partner_apply" data-done="受け付けました。確認のメールを送りました。運営から、ご連絡します。">
+    <div class="row2">
+      <label>種類<select name="p_kind"><option value="server">ゲームサーバー・コミュニティ</option><option value="creator">ストリーマー・VTuber</option></select></label>
+      <label>名前 <small>（サーバー・チャンネル・活動の名前）</small><input name="p_name" maxlength="60" required></label>
+    </div>
+    <div class="row2">
+      <label>運営しているのは<select name="p_operator_type"><option value="individual">個人</option><option value="company">会社・団体</option></select></label>
+      <label>運営の方のお名前・会社名 <small>（活動名でも可）</small><input name="p_operator_name" maxlength="60" required></label>
+    </div>
+    <label>申し込む方は18歳以上ですか<select name="p_adult" data-type="bool"><option value="true">はい</option><option value="false">いいえ（保護者の方の同意をいただきます）</option></select></label>
+    <div class="row2">
+      <label>サイト・チャンネル・招待の URL<input name="p_url" type="url" value="https://" maxlength="200" required></label>
+      <label>ルールの URL <small>（あれば）</small><input name="p_rules_url" type="url" maxlength="200" placeholder="https://"></label>
+    </div>
+    <div class="row2">
+      <label>ゲーム<input name="p_games" maxlength="100" placeholder="例: Minecraft（Java 版）"></label>
+      <label>だれが入れますか<select name="p_audience"><option value="adult">18歳以上・大学生等だけ</option><option value="all">中高生も入れる</option></select></label>
+    </div>
+    <div data-show-when="p_audience=all"><label>中高生を守るしくみ <small>（20文字以上）</small><textarea name="p_safety" rows="4" maxlength="2000" placeholder="例: 大人と中高生の DM を止めている・モデレーターが◯人・課金でゲームの有利を売っていない・通報の窓口"></textarea></label></div>
+    <label>連絡先のメールアドレス<input name="p_email" type="email" maxlength="254" required autocomplete="email"></label>
+    <label>やりたいこと・紹介 <small>（10〜3,000文字）</small><textarea name="p_detail" rows="7" minlength="10" maxlength="3000" required placeholder="どんなサーバー・活動か、人数、Squadly といっしょにやりたいこと（大会・募集など）"></textarea></label>
+    <p class="err" role="alert"></p>
+    <div><button class="btn btn-primary" type="submit">申し込む</button></div>
+  </form>
+</div></section>
+<script src="/assets/qbox-config.js"></script>
+<script src="/assets/forms.js" defer></script>
