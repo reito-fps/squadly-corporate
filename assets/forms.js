@@ -54,7 +54,11 @@
         const done = document.createElement("p");
         done.className = "ok";
         done.textContent = (form.dataset.done || "受け付けました。") + (typeof out === "number" ? `（受付番号 ${out}）` : "");
-        form.replaceChildren(done);
+        const note = document.createElement("p");
+        note.className = "muted";
+        note.style.fontSize = "13px";
+        note.textContent = "確認のメールが届かないときは、迷惑メールフォルダー（Gmail はプロモーションのタブも）を見てください。入っていたら「迷惑メールではない」にすると、次から届きます。noreply@squadly.jp からのメールを受け取れるようにしてください（携帯会社のメールは、受信の設定で squadly.jp を許可）。";
+        form.replaceChildren(done, note);
         done.scrollIntoView({ behavior: "smooth", block: "center" });
       } catch (x) {
         if (err) err.textContent = x.message;
