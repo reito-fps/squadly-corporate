@@ -1,0 +1,81 @@
+<!-- title: 開発者・ボランティアの募集 -->
+<!-- desc: Squadly をいっしょに作る、開発者とボランティアを募集しています。無償・リモート・自分のペースで参加できます。18歳以上の方が対象です。 -->
+<!-- nav: company -->
+<div class="page-head"><div class="wrap">
+  <p class="crumbs"><a href="/">トップ</a> / <a href="/careers">採用情報</a> / 開発者・ボランティアの募集</p>
+  <span class="eyebrow">Join us</span>
+  <h1>Squadly を、<br>いっしょに作りませんか。</h1>
+  <p class="lead">学生のためのゲーム仲間募集サービス「Squadly」を、いっしょに育ててくれる開発者とボランティアを募集しています。</p>
+  <div class="actions"><a class="btn btn-primary" href="#apply">応募する</a><a class="btn btn-ghost" href="#roles">できること</a></div>
+</div></div>
+
+<section><div class="wrap">
+  <h2>はじめに知っておいてほしいこと</h2>
+  <table class="info" style="margin-top:20px"><tbody>
+    <tr><th>報酬</th><td><strong>ありません。無償のボランティアです。</strong>交通費など、事前に決めた実費だけをお支払いします。</td></tr>
+    <tr><th>応募できる方</th><td>18歳以上の方。経験や資格は問いません。</td></tr>
+    <tr><th>場所・時間</th><td>リモートです。ノルマや決まったシフトはありません。テストや仕事を優先してください。お休みも、やめるのも自由です。</td></tr>
+    <tr><th>実績として</th><td>活動した期間と内容の証明書を、ご希望の方にお出しします。作ったものは、公開前の機能や個人情報などを除いて、ポートフォリオに載せられます。</td></tr>
+    <tr><th>お願いすること</th><td>参加の前に、秘密を守ることや個人情報の扱いを書いた同意書を読んで、同意していただきます。</td></tr>
+  </tbody></table>
+</div></section>
+
+<section class="tint" id="roles"><div class="wrap">
+  <h2>できること</h2>
+  <div class="grid-3" style="margin-top:28px">
+    <div class="card"><div class="ico">💻</div><h3>開発者</h3><p>Web・アプリ・Discord Bot の開発と、不具合の修正。TypeScript（Next.js）・Rust・PostgreSQL などを使っています。</p></div>
+    <div class="card"><div class="ico">🛡️</div><h3>コミュニティの見守り</h3><p>Discord やアプリの見守り、通報の確認、ルールの案内。いやな投稿を見ることもあります。つらいときは休めます。</p></div>
+    <div class="card"><div class="ico">🎨</div><h3>デザイン</h3><p>バナー・サムネイル・グッズの案づくり。</p></div>
+    <div class="card"><div class="ico">🎬</div><h3>動画・配信</h3><p>動画の編集、大会の実況や解説。顔・声・名前を出すかは、ご自身で決められます。</p></div>
+    <div class="card"><div class="ico">✏️</div><h3>文章・SNS・翻訳</h3><p>ガイド記事やお知らせの下書き、英語などへの翻訳。</p></div>
+    <div class="card"><div class="ico">🎮</div><h3>イベント・テスト</h3><p>大会の進行のお手伝いと、新しい機能を試して不具合を見つけること。</p></div>
+  </div>
+  <p class="muted" style="margin-top:20px">子どもや先生のチャット相談に応じる「ボランティア相談員」は、<a href="https://soudan.squadly.jp/volunteer" rel="noopener">相談員の募集ページ</a>からご応募ください。</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>参加までの流れ</h2>
+  <ol class="steps">
+    <li><div><h3>応募</h3><p>下のフォームから送ります。3分ほどで終わります。</p></div></li>
+    <li><div><h3>お話（オンライン）</h3><p>運営責任者と、やりたいことや使える時間を話します。</p></div></li>
+    <li><div><h3>同意書と説明の動画</h3><p>大事な決まりを確かめます。</p></div></li>
+    <li><div><h3>参加</h3><p>小さなことから、少しずつ始めます。</p></div></li>
+  </ol>
+</div></section>
+
+<section class="tint" id="apply"><div class="wrap">
+  <h2>応募フォーム</h2>
+  <p class="lead" style="margin-bottom:28px">本名や住所は要りません。ニックネームで応募できます。</p>
+  <form class="form-v2" data-rpc="submit_inquiry" data-compose="p_body" data-title="【ボランティアの応募】" data-done="応募を受け付けました。ありがとうございます。内容を確かめて、メールでご連絡します。">
+    <input type="hidden" name="p_category" value="recruit">
+    <div class="row2">
+      <label>ニックネーム <small>（必須）</small><input name="p_name" maxlength="100" required autocomplete="nickname"></label>
+      <label>メールアドレス <small>（返信先・必須）</small><input name="p_email" type="email" maxlength="254" required autocomplete="email"></label>
+    </div>
+    <div class="row2">
+      <label>いちばんやりたいこと <small>（必須）</small>
+        <select data-line="やりたいこと" data-param="role" required>
+          <option value="">選んでください</option>
+          <option data-key="dev">開発者</option><option data-key="mod">コミュニティの見守り</option><option data-key="design">デザイン</option>
+          <option data-key="video">動画・配信</option><option data-key="write">文章・SNS・翻訳</option><option data-key="event">イベント・テスト</option>
+          <option>まだ決めていない・相談したい</option>
+        </select>
+      </label>
+      <label>週に使える時間の目安 <small>（必須）</small>
+        <select data-line="週に使える時間" required>
+          <option value="">選んでください</option>
+          <option>1時間くらい</option><option>2〜4時間</option><option>5時間以上</option><option>週によってちがう</option>
+        </select>
+      </label>
+    </div>
+    <label>作品・GitHub などの URL <small>（あれば）</small><input type="url" data-line="作品の URL" maxlength="300" placeholder="https://"></label>
+    <label>ひとこと <small>（必須・1,500文字まで。やってみたいこと、経験、質問など）</small><textarea data-line="ひとこと" rows="6" minlength="10" maxlength="1500" required></textarea></label>
+    <label class="check"><input type="checkbox" data-line="18歳以上" required><span>18歳以上です</span></label>
+    <label class="check"><input type="checkbox" data-line="無償と確認" required><span>無償のボランティアで、報酬がないことを確かめました</span></label>
+    <p class="err" role="alert"></p>
+    <div><button class="btn btn-primary" type="submit">応募する</button></div>
+    <p class="muted" style="font-size:13px">いただいた内容は、ボランティアの選考とご連絡のためだけに使い、運営だけが見られます（<a href="https://app.squadly.jp/legal/privacy" rel="noopener">プライバシーポリシー</a>）。消してほしいときは<a href="/contact?category=privacy">お問い合わせ</a>からご連絡ください。運営からパスワードやログインのコードをお聞きすることはありません。</p>
+  </form>
+</div></section>
+<script src="/assets/qbox-config.js"></script>
+<script src="/assets/forms.js?v=20270102" defer></script>

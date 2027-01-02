@@ -2,6 +2,8 @@
    <form class="form-v2" data-rpc="関数名" data-done="送れたときの文">
      各 input / select / textarea の name が、関数の引数（p_...）になる。type="checkbox" は true / false
      data-show-when="name=value" をつけた要素は、その値のときだけ出す
+     <form data-compose="p_body" data-title="見出し"> にすると、data-line="項目名" の欄を「項目名：内容」の行にまとめて、その引数で送る
+     data-param="role" をつけた select は、URL の ?role=xxx と同じ data-key の選択肢を選んでおく
    ?category=xxx が URL にあれば、name="p_category" の選択に入れる */
 (() => {
   const cfg = window.QBOX_CONFIG || {};
@@ -24,6 +26,11 @@
     const cat = params.get("category");
     const sel = form.querySelector('[name="p_category"]');
     if (cat && sel && [...sel.options].some((o) => o.value === cat)) sel.value = cat;
+
+    form.querySelectorAll("select[data-param]").forEach((s) => {
+      const o = [...s.options].find((x) => x.dataset.key && x.dataset.key === params.get(s.dataset.param));
+      if (o) o.selected = true;
+    });
 
     const toggles = [...form.querySelectorAll("[data-show-when]")];
     const sync = () => toggles.forEach((el) => {
@@ -48,6 +55,13 @@
         else if (f.dataset.type === "bool") args[f.name] = f.value === "true";
         else args[f.name] = f.value.trim();
       });
+      if (form.dataset.compose) {
+        const lines = [...form.querySelectorAll("[data-line]")].filter((f) => !f.disabled).map((f) => {
+          const v = f.type === "checkbox" ? (f.checked ? "はい" : "いいえ") : f.value.trim();
+          return v && `${f.dataset.line}：${f.tagName === "TEXTAREA" ? "\n" : ""}${v}`;
+        });
+        args[form.dataset.compose] = [form.dataset.title, ...lines].filter(Boolean).join("\n");
+      }
       btn.disabled = true;
       try {
         const out = await rpc(form.dataset.rpc, args);
